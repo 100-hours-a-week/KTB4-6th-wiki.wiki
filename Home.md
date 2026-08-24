@@ -1,6 +1,6 @@
 # 프로젝트 이름
 
-### 프로젝트 기간: YYYY.MM.DD ~ (예: 2025.00.00 ~ ) <br>
+### 프로젝트 기간: 2026.8.24 ~ 2026.11.16 <br>
 ### [서비스 바로가기](your-link)
 
 <br>
@@ -18,16 +18,17 @@
 <br>
 
 ## 프로젝트 소개
-- **이름**: 프로젝트 이름
-- **목표**: (서비스가 해결하고자 하는 문제 또는 목적)
+- **이름**: 포동
+- **목표**: 반려견 보호자가 산책 중 마주치는 이웃과 자연스럽게 교류하고, 산책 데이터를 통해 반려견의 건강을 체계적으로 관리할 수 있게 한다.
 
 <br>
 
 ## 주요 기능
-- 기능 1 (예: 모임 개설 / 참여 / 삭제)
-- 기능 2
-- 기능 3
-- 기능 4
+1. 강아지 보호자들끼리 산책 중 자동으로 **반려견 정보 카드 공유**
+2. **강아지 성향 기반 매칭/추천**
+3. 강아지 산책 정보 저장 (시간, 횟수, 거리, 나이, 견종, 특이사항 등)
+4. 산책 정보를 바탕으로 나의 반려견 산책 리포트 제공
+5. 강아지 프로필 / 산책 리포트를 바탕으로 **맞춤형 상품 추천 + 건강 상담**
 
 <br>
 
@@ -35,8 +36,11 @@
 
 | 이름 | 역할 | 주요 업무 |
 |------------------|------|------------|
-| 이름 (예: void.yeon) | 백엔드 | - |
-| 이름 | 프론트엔드 | - |
+| jay.kim | 백엔드 | - |
+| chloe.seo | 프론트엔드 | - |
+| hoon.lee | 백엔드 | - |
+| wiggle.wi | AI | - |
+| ayla.cho | 인프라 | - |
 
 <br>
 
@@ -44,9 +48,10 @@
 
 | 분류 | 기술 |
 |------|------|
-| Frontend | Ex) React, TypeScript |
-| Backend | Ex) Spring Boot |
-| DevOps | Ex) GitHub Actions, Docker, Nginx, AWS |
+| Frontend | React, TypeScript |
+| Backend | Spring Boot |
+| AI | - |
+| DevOps | GitHub Actions, Docker, Nginx, AWS |
 
 <br>
 
@@ -62,12 +67,13 @@
 <br>
 
 ## 아키텍처 구조
+[ERD Cloud](https://www.erdcloud.com/d/m5YeMop5oJ4FXHgvm)
 > (이미지 혹은 도식 첨부)
 
 <br>
 
 ## API 명세서
-- [Google Sheet](#)
+- [Google Sheet](https://docs.google.com/spreadsheets/d/10Pvk021YDVoWXnJ_BhSpwd9fZXJZqtxh0LjeibBANAU/edit?usp=sharing)
 
 <br>
 
