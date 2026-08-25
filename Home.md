@@ -3,8 +3,6 @@
 ### 프로젝트 기간: 2026.8.24 ~ 2026.11.16 <br>
 ### [서비스 바로가기](your-link)
 
-<img width="1798" height="334" alt="image" src="https://github.com/user-attachments/assets/999310ac-2dcb-4682-a43d-62a248d2ab8a" />
-
 
 <br>
 
