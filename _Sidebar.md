@@ -25,3 +25,8 @@
 - [[기술 검토 및 스택 선정|Frontend-Tech-Stack]]
 - [[유저 플로우 차트|User-Flow-Chart]]
 - [[프로젝트 도메인 테크스펙 작성|Frontend-Domain-Tech-Spec]]
+
+### CLOUD
+
+- [[서비스 규모 정의|Defining-Service Scale]]
+- [[Docker 컨테이너 구성|Container-Configuration-Design]]
