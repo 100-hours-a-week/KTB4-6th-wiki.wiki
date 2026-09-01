@@ -1,7 +1,8 @@
-# 프로젝트 이름 Frontend Wiki
+# Meety Frontend Wiki
 
 ### [서비스 바로가기](여기에_서비스_URL_삽입)
-[Frontend Repository](여기에_프론트엔드_레포_URL_삽입)
+- [Frontend Repository](https://github.com/100-hours-a-week/KTB4-6th-FE-)
+- [Frontend Wiki](https://github.com/100-hours-a-week/KTB4-6th-FE-/wiki)
 
 <br />
 
