@@ -28,7 +28,7 @@
 
 ### CLOUD
 
-- [[서비스 규모 정의|Cloud-Defining‐Service‐Scale]]
+- [[서비스 규모 정의|Cloud‐Defining Service Scale]]
 - [[Docker 컨테이너 구성|Cloud‐Container Configuration Design]]
 
 ### AI
