@@ -21,6 +21,11 @@
 
 ### BACKEND
 - [[0.요구사항 분석|Backend‐Requirements‐Analysis]]
+- [[1.ERD 설계|Backend‐ERD‐Design]]
+- [[2.API 설계|Backend‐API‐Design]]
+- [[3.기술 검토 및 스택 선정|Backend‐Technical‐Review‐Stack‐Selections]]
+- [[4.프로젝트 도메인 테크스펙 작성|Backend‐Project‐Domain‐Technical‐Specifications]]
+
 ### FRONTEND
 
 - [[기술 검토 및 스택 선정|Frontend-Tech-Stack]]
