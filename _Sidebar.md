@@ -19,6 +19,7 @@
 
 ## 프로젝트 설계
 
+### BACKEND
 
 ### FRONTEND
 
