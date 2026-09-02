@@ -20,7 +20,7 @@
 ## 프로젝트 설계
 
 ### BACKEND
-
+- [[0.요구사항 분석|Backend‐Requirements‐Analysis]]
 ### FRONTEND
 
 - [[기술 검토 및 스택 선정|Frontend-Tech-Stack]]
