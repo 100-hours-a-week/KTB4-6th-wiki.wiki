@@ -10,7 +10,7 @@ Meety는 회의 중 실시간 전사와 질의응답, 회의 종료 후 요약·
 
 | 요구사항 | 설계 반영 |
 | --- | --- |
-| 회의 중 오디오의 연속 전달 및 전사 결과 수신 | 양방향 WebSocket 세션 사용 [[[ADR-001\|https://github.com/100-hours-a-week/KTB4-6th-AI-/wiki/ADR%E2%80%90001-Backend%E2%80%90AI-Live-Transcript-WebSocket]]]|
+| 회의 중 오디오의 연속 전달 및 전사 결과 수신 | 양방향 WebSocket 세션 사용 |
 | 일시 정지 후 동일 회의의 녹음 재개 | 연결 유지 및 `pause`·`resume` 이벤트 정의 |
 | 회의 중 전사 내용 기반 QnA | 실시간 전사 WebSocket 재사용 및 snapshot 전달 |
 | 종료 회의의 요약·지표 계산 | 확정된 전사 snapshot 기반 HTTP API 사용 |
@@ -32,8 +32,8 @@ Meety는 회의 중 실시간 전사와 질의응답, 회의 종료 후 요약·
 
 | 기능 | 통신 방식 | 선택 이유 |
 | --- | --- | --- |
-| 실시간 전사 | WebSocket | 회의 중 PCM을 지속적으로 전달하고 확정 전사를 비동기로 수신해야 함 |
-| 회의 중 QnA | 기존 WebSocket 재사용 | 진행 중인 회의 세션과 생명주기를 공유하고 별도 연결 비용을 줄임 |
+| 실시간 전사 | WebSocket | [[[ADR-001\|https://github.com/100-hours-a-week/KTB4-6th-AI-/wiki/ADR%E2%80%90001-Backend%E2%80%90AI-Live-Transcript-WebSocket]]] 회의 중 PCM을 지속적으로 전달하고 확정 전사를 비동기로 수신해야 함 |
+| 회의 중 QnA | 기존 WebSocket 재사용 | [[[ADR-002|\https://github.com/100-hours-a-week/KTB4-6th-AI-/wiki/ADR-002-Backend-AI-Chatbot-WebSocket]]] 진행 중인 회의 세션과 생명주기를 공유하고 별도 연결 비용을 줄임 |
 | 회의 요약 | HTTP | 회의 종료 후 확정된 입력에 대한 단일 요청·응답 작업임 |
 | 팀 분석 리포트 | HTTP | 선택된 여러 회의를 대상으로 수행하는 비실시간 작업임 |
 | 회의 지표 | HTTP | 확정된 전사 snapshot과 지표 정의 버전을 기반으로 계산함 |
