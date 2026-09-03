@@ -10,7 +10,7 @@ Meety는 회의 중 실시간 전사와 질의응답, 회의 종료 후 요약·
 
 | 요구사항 | 설계 반영 |
 | --- | --- |
-| 회의 중 오디오의 연속 전달 및 전사 결과 수신 | 양방향 WebSocket 세션 사용 |
+| 회의 중 오디오의 연속 전달 및 전사 결과 수신 | 양방향 WebSocket 세션 사용 [[ADR-001\|https://github.com/100-hours-a-week/KTB4-6th-AI-/wiki/ADR%E2%80%90001-Backend%E2%80%90AI-Live-Transcript-WebSocket]]|
 | 일시 정지 후 동일 회의의 녹음 재개 | 연결 유지 및 `pause`·`resume` 이벤트 정의 |
 | 회의 중 전사 내용 기반 QnA | 실시간 전사 WebSocket 재사용 및 snapshot 전달 |
 | 종료 회의의 요약·지표 계산 | 확정된 전사 snapshot 기반 HTTP API 사용 |
