@@ -34,7 +34,7 @@ Meety는 회의 중 실시간 전사와 질의응답, 회의 종료 후 요약·
 | --- | --- | --- |
 | 실시간 전사 | WebSocket | [[[ADR-001\|https://github.com/100-hours-a-week/KTB4-6th-AI-/wiki/ADR%E2%80%90001-Backend%E2%80%90AI-Live-Transcript-WebSocket]]] 회의 중 PCM을 지속적으로 전달하고 확정 전사를 비동기로 수신해야 함 |
 | 회의 중 QnA | 기존 WebSocket 재사용 | [[[ADR-002\|https://github.com/100-hours-a-week/KTB4-6th-AI-/wiki/ADR-002-Backend-AI-Chatbot-WebSocket]]] 진행 중인 회의 세션과 생명주기를 공유하고 별도 연결 비용을 줄임 |
-| 회의 요약 | HTTP | [[[ADR-003]]] 회의 종료 후 확정된 입력에 대한 단일 요청·응답 작업임 |
+| 회의 요약 | HTTP | [[[ADR-003]\|https://github.com/100-hours-a-week/KTB4-6th-AI-/wiki/ADR-003-Backend-AI-Summary,-Analysis-HTTP-200]] 회의 종료 후 확정된 입력에 대한 단일 요청·응답 작업임 |
 | 팀 분석 리포트 | HTTP | 선택된 여러 회의를 대상으로 수행하는 비실시간 작업임 |
 | 회의 지표 | HTTP | 확정된 전사 snapshot과 지표 정의 버전을 기반으로 계산함 |
 
