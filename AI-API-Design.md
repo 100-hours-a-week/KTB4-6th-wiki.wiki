@@ -47,7 +47,7 @@ Meety는 회의 중 실시간 전사와 질의응답, 회의 종료 후 요약·
 
 | Interface | Endpoint / Event | 역할 |
 | --- | --- | --- |
-| WebSocket | `/v1/live-transcriptions` | 실시간 전사 세션 생성·유지·종료 |
+| WebSocket | `/v1/live-meeting` | 실시간 전사 세션 생성·유지·종료 |
 | WebSocket | `chat.request` | 진행 중 회의 전사 기반 QnA 요청 |
 | HTTP | `POST /v1/summary` | 종료 회의 요약 생성 |
 | HTTP | `POST /v1/report` | 복수 회의 분석 리포트 생성 |
@@ -78,7 +78,7 @@ flowchart TD
 | 항목 | 내용 |
 | --- | --- |
 | HTTP Base URL | `http://ai-server:8000/v1` |
-| WebSocket URL | `ws://ai-server:8000/v1/live-transcriptions` |
+| WebSocket URL | `ws://ai-server:8000/v1/live-meeting` |
 | HTTP Content-Type | `application/json` |
 | HTTP Idempotency Header | `Idempotency-Key: <aiRequestId>` |
 | WebSocket Frame | 제어 이벤트: JSON text frame, 오디오: binary frame |
