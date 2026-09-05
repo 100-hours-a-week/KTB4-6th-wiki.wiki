@@ -21,15 +21,9 @@ Meety 운영상황에 따른 최우선 원칙(빠른 배포, 운영 복잡성, �
 | **스토리지 (Hot/Standard, GB당, 월)** | S3 Standard — $0.023 | Cloud Storage Standard(Regional) — $0.020 | Blob Hot(LRS) — $0.0184 |
 | **신규 가입 크레딧** | $200 / 유효기간 12개월 | $300 / 유효기간 90일 | $200 / 유효기간 30일 |
 
-> 출처
-> 
-> - AWS
-> - GCP
-> - Azure
-
 > ADR
+> 
 > - [ADR001: CSP 선정](https://github.com/100-hours-a-week/KTB4-6th-Cloud-/wiki/ADR001:-CSP-%EC%84%A0%EC%A0%95)
-
 ---
 
 ## 2. 서버 구성 요소
@@ -60,7 +54,7 @@ Meety 운영상황에 따른 최우선 원칙(빠른 배포, 운영 복잡성, �
     - 생성, 기본 구성(라우트 테이블, 보안 그룹 등) 자체는 어느 쪽이든 무료다.
     - 기본 VPC는 CIDR 블록을 설정할 수 없고, 특정 가용 영역에 기본 서브넷이 자동 생성되는 등 제약이 있다.
     - 비용 차이가 없다면 제약이 적은 쪽을 택하는 것이 합리적이라 Custom VPC를 선택했다.
-- **계속 주의할 점**
+- **주의할 점**
     - VPC 내부에서 특정 리소스를 활성화하거나 퍼블릭 IP를 사용하면 추가 비용이 발생할 수 있다.
 
 ### Subnet — Public Subnet
@@ -72,7 +66,7 @@ DB를 포함한 모든 컴포넌트를 Public Subnet에 둔다.
 - **Public Subnet을 택한 이유**
     - Private Subnet은 NAT Gateway 연결 등 외부 통신을 위한 부가 설정이 필요해 배포 속도를 늦춘다.
     - "빠른 서비스 출시" 원칙에 따라 Public Subnet을 선택했다.
-- **넘어간 책임**
+- **주의할 점**
     - DB까지 같은 Public Subnet에 위치하게 되므로, 외부 노출을 막는 책임은 전적으로 아래 Security Group으로 넘어간다.
 
 ### Security Group — 최소 인바운드
@@ -84,7 +78,7 @@ DB를 포함한 모든 컴포넌트를 Public Subnet에 둔다.
 | 22 | TCP | 인프라 담당 고정 IP만 | SSH 접속 |
 | 80 | TCP | 0.0.0.0/0 | HTTP → HTTPS 리다이렉트, certbot webroot 갱신 |
 | 443 | TCP | 0.0.0.0/0 | HTTPS(Nginx) |
-- **왜 여기서 보안 공백을 메워야 하는가**
+- **최소 인바운드 이유**
     - Security Group 생성, 사용 자체는 무료다.
     - 앞서 Public Subnet을 택했기 때문에 보안 공백을 여기서 메워야 한다.
 - **DB 포트는 열지 않는다**
@@ -113,7 +107,7 @@ t3.small(2 vCPU, 2GiB) 인스턴스 1대를 사용한다.
 | t3.small | 2 / 2GiB | 약 $15.18 | **채택** | 6개 컨테이너를 함께 운영할 수 있는 현실적 최소선 |
 | t3.medium | 2 / 4GiB | 약 $30.37 | 보류 | 현재 트래픽(120명, 목표 피크 RPS 1.25)엔 여유가 필요하다는 근거 아직 없음 — 실측 없이 2배 비용 선지불은 "적은 비용" 원칙과 배치 |
 - **전제**: JVM 힙을 `Xmx` 등으로 명시적으로 제한하고, 배포 직후 CloudWatch로 실제 메모리 사용률을 실측해 확인한다.
-- **여유가 부족할 경우의 대응(우선순위 순)**: ① 스왑 메모리 구성 → ② 컨테이너를 별도 인스턴스로 분리 → ③ t3.medium으로 전환
+- **여유가 부족할 경우의 대응(우선순위 순)**: ① 스왑 메모리 구성 → ② 컨테이너를 별도 인스턴스로 분리 → ③ t3.medium으로 전환 고려
 
 ### IAM — 권한 최소화
 
@@ -123,8 +117,7 @@ root 계정은 인프라 담당만 사용하고, 팀원에게는 CloudWatch 조�
 
 - **읽기 전용 계정으로 분리한 이유**
     - 인프라 담당이 1명이므로 root 계정을 외부에 공유하지 않는다.
-    - 대신 BE, FE, AI 팀원에게는 `CloudWatchReadOnlyAccess` 수준의 읽기 전용 정책만 부여해, 리소스를 변경할 수 있는 권한은 인프라 담당만 갖도록 한다.
-    - 팀원의 실수로 인한 설정 변경 위험을 원천 차단하기 위함이다.
+    - 대신 BE, FE, AI 팀원에게는 읽기 전용 정책만 부여해, 리소스를 변경할 수 있는 권한은 인프라 담당만 갖도록 한다.
 
 ### CloudWatch — 자동 수집 + 알림
 
@@ -145,6 +138,8 @@ root 계정은 인프라 담당만 사용하고, 팀원에게는 CloudWatch 조�
 - **접근**
     - IAM에서 만든 읽기 전용 계정으로 BE, AI, FE 팀원도 로그를 직접 확인할 수 있게 한다.
     - 장애 원인 파악이 인프라 담당 1인에게만 몰리지 않도록 한다.
+- **비용**
+    - 해당 기능 수준은 무료로 확인되고, 로그 수집이 5GB까지는 무료이기 때문에 로그 레벨과 보존 기간(retention)을 미리 정해두어 예방한다.
 
 ### S3 — 음성, 리포트 저장
 
@@ -161,3 +156,13 @@ root 계정은 인프라 담당만 사용하고, 팀원에게는 CloudWatch 조�
 - **예상 용량**
     - 요약(txt), 전사(txt), 리포트(html)는 용량이 작고, 음성(mp4)만 용량이 있다.
     - V1 규모(일 최대 20회의)에서는 월 누적 수 GB 수준으로 가정한다.
+
+> 출처
+> 
+> - [AWS](https://aws.amazon.com/ko/ec2/pricing/on-demand/)
+> - [GCP](https://cloud.google.com/products/compute/pricing/general-purpose#e2-shared-core-machine-types)
+> - [Azure](https://azure.microsoft.com/ko-kr/pricing/details/virtual-machines/linux/#pricing)
+> - [VPC 비용](https://aws.amazon.com/ko/vpc/pricing/)
+> - [EC2 비용](https://aws.amazon.com/ko/ec2/pricing/on-demand/)
+> - [S3 비용](https://aws.amazon.com/ko/s3/pricing/?loc=ft&refid=011f28e3-1dfa-405d-894f-3e05b14038a6#AWS_Free_Tier)
+> - [AWS CloudWatch 비용](https://aws.amazon.com/ko/cloudwatch/pricing/)
