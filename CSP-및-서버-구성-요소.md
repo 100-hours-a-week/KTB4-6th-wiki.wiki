@@ -28,6 +28,32 @@ Meety 운영상황에 따른 최우선 원칙(빠른 배포, 운영 복잡성, �
 
 ## 2. 서버 구성 요소
 
+```mermaid
+flowchart LR
+    User(["User"])
+    IAM["IAM"]
+    CloudWatch["CloudWatch"]
+    S3[("S3")]
+
+    subgraph AWSCloud["AWS Cloud"]
+        subgraph Region["Region"]
+            subgraph VPC["VPC"]
+                subgraph PublicSubnet["Public subnet"]
+                    subgraph SG["Security group 
+                    - 인바운드 443/80만 허용"]
+                        EC2["EC2"]
+                    end
+                end
+            end
+        end
+    end
+
+		IAM -- "조회 권한" --> CloudWatch
+    User -- "HTTPS/443" --> EC2
+    EC2 -- "로그 전송" --> CloudWatch
+    EC2 -- "파일 업로드" --> S3
+```
+
 ### Region — us-east-2 (오하이오)
 
 **근거**
