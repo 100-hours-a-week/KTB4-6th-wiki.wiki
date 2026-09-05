@@ -35,7 +35,7 @@
 
 ### CLOUD
 
-- 1단계
+- [[1단계|1단계. EC2 + Docker Compose 기반 초기 배포 설계]]
 
 ### AI
 - [[모델 API 설계|AI-API-Design]]
