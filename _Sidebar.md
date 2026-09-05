@@ -3,6 +3,7 @@
 - [[홈|Home]]
 - [[프론트엔드 위키|Frontend-Wiki]]
 - [[백엔드 위키|Backend-Wiki]]
+- [[클라우드 위키|Cloud Wiki]]
 
 <details>
 <summary>애자일</summary>
@@ -34,8 +35,7 @@
 
 ### CLOUD
 
-- [[서비스 규모 정의|Cloud‐Defining Service Scale]]
-- [[Docker 컨테이너 구성|Cloud‐Container Configuration Design]]
+- 1단계
 
 ### AI
 - [[모델 API 설계|AI-API-Design]]
