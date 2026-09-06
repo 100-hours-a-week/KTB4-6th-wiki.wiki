@@ -148,25 +148,25 @@ services:
       start_period: 30s
     logging: *default-logging
 
-	redis:
-	    image: redis:7-alpine
-	    restart: unless-stopped
-	    expose:
-	      - "6379"
-	    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "noeviction"]
-	    networks:
-	      - internal_net
-	    healthcheck:
-	      test: ["CMD", "redis-cli", "ping"]
-	      interval: 10s
-	      timeout: 5s
-	      retries: 5
-	    logging: *default-logging
-	    # 세션(디바이스 다중 로그인 제한) 전용 용도. 컨테이너 재시작 시 전체
-	    # 로그아웃을 감수하는 결정에 따라 AOF/RDB persistence는 켜지 않는다.
-	    # maxmemory-policy는 noeviction으로 설정한다 — allkeys-lru는 메모리
-	    # 초과 시 활성 세션 키를 조용히 지워 로그인 제한 로직이 무력화될 수
-	    # 있어, 대신 메모리 초과 시 쓰기가 명시적으로 실패하도록 한다.
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    expose:
+      - "6379"
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "noeviction"]
+    networks:
+      - internal_net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging: *default-logging
+    # 세션(디바이스 다중 로그인 제한) 전용 용도. 컨테이너 재시작 시 전체
+    # 로그아웃을 감수하는 결정에 따라 AOF/RDB persistence는 켜지 않는다.
+    # maxmemory-policy는 noeviction으로 설정한다 — allkeys-lru는 메모리
+    # 초과 시 활성 세션 키를 조용히 지워 로그인 제한 로직이 무력화될 수
+    # 있어, 대신 메모리 초과 시 쓰기가 명시적으로 실패하도록 한다.
 
 volumes:
   db_data:
