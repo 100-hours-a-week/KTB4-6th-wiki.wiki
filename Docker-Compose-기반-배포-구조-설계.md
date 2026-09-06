@@ -97,7 +97,7 @@ services:
       AI_SERVER_URL: "${AI_SERVER_URL}"
       KAKAO_CLIENT_SECRET: "${KAKAO_CLIENT_SECRET}"
       JWT_SECRET: "${JWT_SECRET}"
-      JAVA_TOOL_OPTIONS: "${JAVA_TOOL_OPTIONS}"
+      JAVA_TOOL_OPTIONS: "${JAVA_TOOL_OPTIONS:--Xmx1024m -Xms512m}"
       TZ: Asia/Seoul
     networks:
       - web_net
@@ -181,6 +181,25 @@ networks:
 
 </details>
 
+**핵심 설계 포인트**
+
+- **`x-logging` 앵커**:
+    - 6개 서비스가 로깅 설정(`json-file`, 10MB×3개 로테이션)을 반복 작성하지 않고 `logging: *default-logging`으로 재사용한다. 로그가 무한정 쌓여 t3.small의 제한된 디스크를 채우는 것을 방지한다.
+- **`ports` vs `expose`**:
+    - Nginx만 `ports`로 EC2 호스트에 80/443을 직접 열어 인터넷과 연결된다. FE·BE·AI·DB·Redis는 `expose`만 사용해 같은 Docker 네트워크 안의 다른 컨테이너에게만 포트를 알리고, EC2 호스트 자체에는 포트를 열지 않는다.
+- **필수 이미지 태그 검증**:
+    - `"${BACKEND_IMAGE:?...}"` 형태의 `:?` 문법으로, `.env`에 이미지 태그가 빠져 있으면 컨테이너를 잘못된 상태로 띄우는 대신 즉시 에러를 내고 멈춘다.
+- **서비스 이름 기반 DNS**:
+    - `jdbc:mysql://db:3306/...`, `REDIS_HOST: redis`처럼 IP 대신 서비스 이름을 그대로 호스트명으로 쓴다. Docker Compose가 같은 네트워크 안의 컨테이너에게 자동으로 DNS를 붙여주기 때문에 가능하다.
+- **`depends_on` + `condition: service_healthy`**:
+    - 단순 시작 순서가 아니라, DB·Redis의 healthcheck가 실제로 "healthy" 판정을 내린 뒤에야 BE가 기동하도록 강제한다. DB가 아직 초기화 중일 때 BE가 먼저 떠서 연결 실패로 죽는 상황을 막는다.
+- **`internal_net`의 `internal: true`**:
+    - AI·DB·Redis가 속한 이 네트워크는 인터넷으로 나가는 게이트웨이 자체가 없다. BE만 `web_net`과 `internal_net`에 모두 연결되어 외부-내부를 잇는 유일한 통로 역할을 한다 — Security Group에서 DB 포트를 아예 열지 않은 것과 같은 맥락의 방어다.
+- **Redis에는 volume이 없음**:
+    - 세션은 유실돼도 재로그인으로 복구 가능하다는 판단에 따라 영속성을 의도적으로 포기했다. 반면 DB는 `db_data` named volume에 연결해 컨테이너를 지웠다 새로 만들어도 데이터가 유지되게 한다(단, 이는 EC2·EBS 자체 장애로부터의 자동 백업은 아니다).
+- **`JAVA_TOOL_OPTIONS` 기본값**:
+    - `.env`에 값을 빠뜨려도 `Xmx1024m -Xms512m`가 자동 적용되어, t3.small 선택의 전제(JVM 힙 제한)가 조용히 깨지지 않도록 안전장치를 뒀다.
+
 ---
 
 ## 3. FE 배포
@@ -234,13 +253,20 @@ DB, Redis, AI는 호스트 포트를 공개하지 않는다.
 
 | 구성요소 | 주요 환경변수 |
 | --- | --- |
-| BE | DB 접속 정보, Redis 접속 정보, AI 주소, 카카오 로그인 client secret, JWT 서명 키 |
+| BE | DB 접속 정보, Redis 접속 정보, AI 주소, 카카오 로그인 client secret, JWT 서명 키, **`JAVA_TOOL_OPTIONS`(JVM 힙 제한, 필수)** |
 | AI | 외부 STT API key, 외부 LLM API key |
 | FE | API 기본 주소 |
 | DB | DB 이름·계정·비밀번호, root 비밀번호 |
 
 > 이미지가 Docker Hub Public에 공개되므로, 위 값들이 이미지 레이어에 절대 포함되지 않도록 빌드 스크립트·Dockerfile에서 `.env`를 COPY하지 않는지 배포 체크리스트로 확인한다.
 > 
+
+**`JAVA_TOOL_OPTIONS` 관련 주의사항**
+
+- CSP 및 서버 구성 요소 문서는 t3.small(2GiB) 선택의 전제로 "JVM 힙을 `Xmx` 등으로 명시적으로 제한한다"를 명시했다. 이 전제가 실제로 지켜지지 않으면 t3.small 선택 자체의 근거가 무너진다.
+- `docker-compose.yml`은 `JAVA_TOOL_OPTIONS: "${JAVA_TOOL_OPTIONS:--Xmx1024m -Xms512m}"`처럼 **기본값을 내장**해, `.env`에 값을 깜빡 빠뜨려도 힙이 무제한으로 뜨는 상황을 막는다. `.env`에서 별도로 값을 지정하면 그 값이 기본값을 덮어쓴다.
+- 다만 이 기본값(`Xmx1024m`)은 예시이며, 6개 컨테이너가 t3.small(2GiB)을 나눠 쓰는 상황에 맞는 정확한 값은 배포 직후 CloudWatch로 실제 메모리 사용률을 실측한 뒤 조정해야 한다.
+- 배포 체크리스트에 "`JAVA_TOOL_OPTIONS` 기본값이 현재 트래픽·컨테이너 수에 비춰 적절한지"를 정기 확인 항목으로 추가한다.
 
 ---
 
