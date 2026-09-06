@@ -196,6 +196,8 @@ root 계정은 인프라 담당만 사용하고, 팀원에게는 CloudWatch 조�
     - 요약(txt), 전사(txt), 리포트(html)는 용량이 작고, 음성(mp4)만 용량이 있다.
     - V1 규모(일 최대 20회의)에서는 월 누적 수 GB 수준으로 가정한다.
 
+---
+
 > 출처
 > 
 > - [AWS](https://aws.amazon.com/ko/ec2/pricing/on-demand/)
