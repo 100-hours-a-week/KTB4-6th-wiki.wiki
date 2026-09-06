@@ -43,138 +43,138 @@ flowchart LR
 
 <details>
   <summary>docker-compose.yml</summary>
-    
-    ```yaml
-    x-logging: &default-logging
-      driver: json-file
-      options:
-        max-size: "10m"
-        max-file: "3"
-    
-    services:
-      nginx:
-        image: nginx:1.31.5-alpine
-        restart: unless-stopped
-        ports:
-          - "80:80"
-          - "443:443"
-        volumes:
-          - ./nginx/conf.d:/etc/nginx/conf.d:ro
-          - /etc/letsencrypt:/etc/letsencrypt:ro
-          - /var/www/certbot:/var/www/certbot:ro
-        networks:
-          - web_net
-        depends_on:
-          - backend
-          - frontend
-        logging: *default-logging
-    
-      frontend:
-        image: "${FRONTEND_IMAGE:?FRONTEND_IMAGE를 설정해야 합니다}"
-        restart: unless-stopped
-        expose:
-          - "3000"
-        environment:
-          NODE_ENV: production
-          API_BASE_URL: "${API_BASE_URL}"
-          TZ: Asia/Seoul
-        networks:
-          - web_net
-        logging: *default-logging
-    
-      backend:
-        image: "${BACKEND_IMAGE:?BACKEND_IMAGE를 설정해야 합니다}"
-        restart: unless-stopped
-        expose:
-          - "8080"
-        environment:
-          SPRING_PROFILES_ACTIVE: production
-          SERVER_PORT: "8080"
-          SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/${DB_NAME}"
-          SPRING_DATASOURCE_USERNAME: "${DB_USER}"
-          SPRING_DATASOURCE_PASSWORD: "${DB_PASSWORD}"
-          REDIS_HOST: redis
-          REDIS_PORT: "6379"
-          AI_SERVER_URL: "${AI_SERVER_URL}"
-          KAKAO_CLIENT_SECRET: "${KAKAO_CLIENT_SECRET}"
-          JWT_SECRET: "${JWT_SECRET}"
-          JAVA_TOOL_OPTIONS: "${JAVA_TOOL_OPTIONS}"
-          TZ: Asia/Seoul
-        networks:
-          - web_net
-          - internal_net
-        depends_on:
-          db:
-            condition: service_healthy
-          redis:
-            condition: service_healthy
-        logging: *default-logging
-    
-      ai-server:
-        image: "${AI_IMAGE:?AI_IMAGE를 설정해야 합니다}"
-        restart: unless-stopped
-        expose:
-          - "8000"
-        environment:
-          HOST: "0.0.0.0"
-          PORT: "8000"
-          EXTERNAL_STT_API_KEY: "${EXTERNAL_STT_API_KEY}"
-          EXTERNAL_LLM_API_KEY: "${EXTERNAL_LLM_API_KEY}"
-          TZ: Asia/Seoul
-        networks:
-          - internal_net
-        logging: *default-logging
-    
-      db:
-        # 엔진은 예시이며, 확정 엔진(RDS 대체 컨테이너)에 맞게 이미지 교체 필요
-        image: postgres:16-alpine
-        restart: unless-stopped
-        expose:
-          - "5432"
-        environment:
-          POSTGRES_DB: "${DB_NAME}"
-          POSTGRES_USER: "${DB_USER}"
-          POSTGRES_PASSWORD: "${DB_PASSWORD}"
-          TZ: Asia/Seoul
-        volumes:
-          - db_data:/var/lib/postgresql/data
-        networks:
-          - internal_net
-        healthcheck:
-          test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
-          interval: 10s
-          timeout: 5s
-          retries: 10
-          start_period: 30s
-        logging: *default-logging
-    
-      redis:
-        image: redis:7-alpine
-        restart: unless-stopped
-        expose:
-          - "6379"
-        command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
-        networks:
-          - internal_net
-        healthcheck:
-          test: ["CMD", "redis-cli", "ping"]
-          interval: 10s
-          timeout: 5s
-          retries: 5
-        logging: *default-logging
-        # 세션(디바이스 다중 로그인 제한) 전용 용도로, 컨테이너 재시작 시
-        # 전체 로그아웃을 감수하는 결정에 따라 AOF/RDB persistence는 켜지 않는다.
-    
+
+```yaml
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  nginx:
+    image: nginx:1.31.5-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
     volumes:
-      db_data:
-    
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /var/www/certbot:/var/www/certbot:ro
     networks:
-      web_net:
-        driver: bridge
-      internal_net:
-        driver: bridge
-        internal: true
-    ```
+      - web_net
+    depends_on:
+      - backend
+      - frontend
+    logging: *default-logging
+
+  frontend:
+    image: "${FRONTEND_IMAGE:?FRONTEND_IMAGE를 설정해야 합니다}"
+    restart: unless-stopped
+    expose:
+      - "3000"
+    environment:
+      NODE_ENV: production
+      API_BASE_URL: "${API_BASE_URL}"
+      TZ: Asia/Seoul
+    networks:
+      - web_net
+    logging: *default-logging
+
+  backend:
+    image: "${BACKEND_IMAGE:?BACKEND_IMAGE를 설정해야 합니다}"
+    restart: unless-stopped
+    expose:
+      - "8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: production
+      SERVER_PORT: "8080"
+      SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/${DB_NAME}"
+      SPRING_DATASOURCE_USERNAME: "${DB_USER}"
+      SPRING_DATASOURCE_PASSWORD: "${DB_PASSWORD}"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      AI_SERVER_URL: "${AI_SERVER_URL}"
+      KAKAO_CLIENT_SECRET: "${KAKAO_CLIENT_SECRET}"
+      JWT_SECRET: "${JWT_SECRET}"
+      JAVA_TOOL_OPTIONS: "${JAVA_TOOL_OPTIONS}"
+      TZ: Asia/Seoul
+    networks:
+      - web_net
+      - internal_net
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    logging: *default-logging
+
+  ai-server:
+    image: "${AI_IMAGE:?AI_IMAGE를 설정해야 합니다}"
+    restart: unless-stopped
+    expose:
+      - "8000"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8000"
+      EXTERNAL_STT_API_KEY: "${EXTERNAL_STT_API_KEY}"
+      EXTERNAL_LLM_API_KEY: "${EXTERNAL_LLM_API_KEY}"
+      TZ: Asia/Seoul
+    networks:
+      - internal_net
+    logging: *default-logging
+
+  db:
+    # 엔진은 예시이며, 확정 엔진(RDS 대체 컨테이너)에 맞게 이미지 교체 필요
+    image: postgres:16-alpine
+    restart: unless-stopped
+    expose:
+      - "5432"
+    environment:
+      POSTGRES_DB: "${DB_NAME}"
+      POSTGRES_USER: "${DB_USER}"
+      POSTGRES_PASSWORD: "${DB_PASSWORD}"
+      TZ: Asia/Seoul
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - internal_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    logging: *default-logging
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    expose:
+      - "6379"
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    networks:
+      - internal_net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging: *default-logging
+    # 세션(디바이스 다중 로그인 제한) 전용 용도로, 컨테이너 재시작 시
+    # 전체 로그아웃을 감수하는 결정에 따라 AOF/RDB persistence는 켜지 않는다.
+
+volumes:
+  db_data:
+
+networks:
+  web_net:
+    driver: bridge
+  internal_net:
+    driver: bridge
+    internal: true
+```
     
 </details>
 
