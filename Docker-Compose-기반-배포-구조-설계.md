@@ -40,7 +40,6 @@ flowchart LR
 | Compose 파일 | `docker-compose.yml` 1개 (EC2 1대 기준) |
 | 실행 컨테이너 | Nginx, FE, BE, AI, DB, Redis (총 6개) |
 
-
 <details>
   <summary>docker-compose.yml</summary>
 
@@ -90,7 +89,7 @@ services:
     environment:
       SPRING_PROFILES_ACTIVE: production
       SERVER_PORT: "8080"
-      SPRING_DATASOURCE_URL: "jdbc:postgresql://db:5432/${DB_NAME}"
+      SPRING_DATASOURCE_URL: "jdbc:mysql://db:3306/${DB_NAME}"
       SPRING_DATASOURCE_USERNAME: "${DB_USER}"
       SPRING_DATASOURCE_PASSWORD: "${DB_PASSWORD}"
       REDIS_HOST: redis
@@ -127,21 +126,22 @@ services:
 
   db:
     # 엔진은 예시이며, 확정 엔진(RDS 대체 컨테이너)에 맞게 이미지 교체 필요
-    image: postgres:16-alpine
+    image: mysql:8.4
     restart: unless-stopped
     expose:
-      - "5432"
+      - "3306"
     environment:
-      POSTGRES_DB: "${DB_NAME}"
-      POSTGRES_USER: "${DB_USER}"
-      POSTGRES_PASSWORD: "${DB_PASSWORD}"
+      MYSQL_DATABASE: "${DB_NAME}"
+      MYSQL_USER: "${DB_USER}"
+      MYSQL_PASSWORD: "${DB_PASSWORD}"
+      MYSQL_ROOT_PASSWORD: "${DB_ROOT_PASSWORD}"
       TZ: Asia/Seoul
     volumes:
-      - db_data:/var/lib/postgresql/data
+      - db_data:/var/lib/mysql
     networks:
       - internal_net
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "${DB_USER}", "-p${DB_PASSWORD}"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -178,7 +178,7 @@ networks:
     driver: bridge
     internal: true
 ```
-    
+
 </details>
 
 ---
@@ -208,7 +208,7 @@ BE만 `web_net`과 `internal_net`에 모두 연결되어 두 구간을 중계한
 | FE | 3000 | `web_net` 내부 |
 | BE | 8080 | `web_net`, `internal_net` 내부 |
 | AI | 8000 | `internal_net` 내부 (BE에서만 접근) |
-| DB | 5432 | `internal_net` 내부 |
+| DB | 3306 | `internal_net` 내부 |
 | Redis | 6379 | `internal_net` 내부 |
 | SSH | 22 | 인프라 담당 고정 IP에서만 접근 |
 
@@ -220,7 +220,7 @@ DB, Redis, AI는 호스트 포트를 공개하지 않는다.
 
 | 구성요소 | Docker Volume | 컨테이너 경로 | 비고 |
 | --- | --- | --- | --- |
-| DB | `db_data` | `/var/lib/postgresql/data` | EC2 EBS에 저장, 컨테이너 삭제와 무관하게 유지 |
+| DB | `db_data` | `/var/lib/mysql` | EC2 EBS에 저장, 컨테이너 삭제와 무관하게 유지 |
 | Redis | 없음 | - | 세션은 유실돼도 재로그인으로 복구 가능하므로 volume·persistence 미사용 |
 
 > 음성(mp4)·요약(txt)·리포트(html) 등 사용자 파일은 컨테이너 볼륨이 아니라 **S3**(presigned URL)에 저장해 제외
@@ -237,7 +237,7 @@ DB, Redis, AI는 호스트 포트를 공개하지 않는다.
 | BE | DB 접속 정보, Redis 접속 정보, AI 주소, 카카오 로그인 client secret, JWT 서명 키 |
 | AI | 외부 STT API key, 외부 LLM API key |
 | FE | API 기본 주소 |
-| DB | DB 이름·계정·비밀번호 |
+| DB | DB 이름·계정·비밀번호, root 비밀번호 |
 
 > 이미지가 Docker Hub Public에 공개되므로, 위 값들이 이미지 레이어에 절대 포함되지 않도록 빌드 스크립트·Dockerfile에서 `.env`를 COPY하지 않는지 배포 체크리스트로 확인한다.
 > 
@@ -263,6 +263,6 @@ meety-ai:a1b2c3d
 meety-fe:a1b2c3d
 ```
 
-Nginx, DB(예: postgres), Redis는 `latest`가 아닌 고정 버전의 공식 이미지를 사용한다.
+Nginx, DB(예: MySQL), Redis는 `latest`가 아닌 고정 버전의 공식 이미지를 사용한다.
 
 이전 배포 태그를 일정 개수 유지해, 문제가 생기면 직전 태그로 즉시 되돌릴 수 있게 한다. 태그 자동 정리·Digest 고정 정책은 초기 버전에서는 제외하고, 배포 빈도가 안정화된 이후 재검토한다.
