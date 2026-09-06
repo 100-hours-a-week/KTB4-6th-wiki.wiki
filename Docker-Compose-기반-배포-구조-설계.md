@@ -70,7 +70,7 @@ services:
     logging: *default-logging
 
   frontend:
-    image: "${FRONTEND_IMAGE:?FRONTEND_IMAGE를 설정해야 합니다}"
+    image: "${FRONTEND_IMAGE:?FRONTEND_IMAGE 추후 설정}"
     restart: unless-stopped
     expose:
       - "3000"
@@ -83,7 +83,7 @@ services:
     logging: *default-logging
 
   backend:
-    image: "${BACKEND_IMAGE:?BACKEND_IMAGE를 설정해야 합니다}"
+    image: "${BACKEND_IMAGE:?BACKEND_IMAGE 추후 설정}"
     restart: unless-stopped
     expose:
       - "8080"
@@ -111,7 +111,7 @@ services:
     logging: *default-logging
 
   ai-server:
-    image: "${AI_IMAGE:?AI_IMAGE를 설정해야 합니다}"
+    image: "${AI_IMAGE:?AI_IMAGE 추후 설정}"
     restart: unless-stopped
     expose:
       - "8000"
