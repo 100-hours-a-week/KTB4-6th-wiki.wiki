@@ -17,12 +17,12 @@
 | User Flow | 사용자 행동 및 화면 이동 방향 |
 
 ## V1 전체 흐름
-<img width="100% alt="Meety 유저 플로우 차트-v1 전체 흐름 drawio" src="https://github.com/user-attachments/assets/2e7e546c-1fb5-4caa-8d9f-af93f20c5c18" />
+<img width="100%" alt="Meety 유저 플로우 차트-v1 전체 흐름 drawio" src="https://github.com/user-attachments/assets/2e7e546c-1fb5-4caa-8d9f-af93f20c5c18" />
 
 
 ## V2 전체 흐름
-<img width="100% alt="Meety 유저 플로우 차트-V2 전체 흐름  drawio" src="https://github.com/user-attachments/assets/0ba3982f-d321-42e8-b90f-86dcdb6f8816" />
+<img width="100%" alt="Meety 유저 플로우 차트-V2 전체 흐름  drawio" src="https://github.com/user-attachments/assets/0ba3982f-d321-42e8-b90f-86dcdb6f8816" />
 
 
 ## V3 전체 흐름
-<img width="100% alt="Meety 유저 플로우 차트-v3 전체 흐름 drawio" src="https://github.com/user-attachments/assets/4127a47e-0c29-4e94-b234-403b7c8d19d4" />
+<img width="100%" alt="Meety 유저 플로우 차트-v3 전체 흐름 drawio" src="https://github.com/user-attachments/assets/4127a47e-0c29-4e94-b234-403b7c8d19d4" />
