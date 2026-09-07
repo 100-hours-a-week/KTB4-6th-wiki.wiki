@@ -159,6 +159,7 @@ EC2-small과 EC2-micro는 노출 범위가 다르므로(EC2-small은 사용자 �
 분리 후 EC2-small이 담당하는 컨테이너는 BE·AI·FE·Nginx 4개다. 6개 전체를 기준으로 쟀던 실측치 중 이 4개만 다시 합산하면:
 
 - BE(410.1MiB) + AI(70.3MiB) + FE(205.1MiB) + Nginx(16.3MiB) = **701.8MiB**
+- [로컬 메모리 실측](https://github.com/100-hours-a-week/KTB4-6th-Cloud-/wiki/%EC%84%9C%EB%B2%84-%EC%82%AC%EC%9D%B4%EC%A7%95-%EC%9E%AC%EA%B2%80%ED%86%A0-%E2%80%94-%EB%A1%9C%EC%BB%AC-%EB%A9%94%EB%AA%A8%EB%A6%AC-%EC%8B%A4%EC%B8%A1-%EA%B8%B0%EB%A1%9D)
 
 | 옵션 | vCPU / 메모리 | 월 비용(us-east-2) | idle 사용률(4개 컨테이너 기준) | 판단 |
 | --- | --- | --- | --- | --- |
