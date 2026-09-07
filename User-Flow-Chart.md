@@ -18,9 +18,9 @@
 <img width="5159" height="600" alt="Meety 유저 플로우 차트-v1 전체 흐름 drawio" src="https://github.com/user-attachments/assets/b8611ce0-21b7-4e6d-a51b-69d456a9f341" />
 
 ## V2 전체 흐름
-<img width="5159" height="720" alt="Meety 유저 플로우 차트-V2 전체 흐름  drawio" src="https://github.com/user-attachments/assets/c8e7c587-e74a-45da-8444-0bbb41437727" />
+<img width="5159" height="650" alt="Meety 유저 플로우 차트-V2 전체 흐름  drawio" src="https://github.com/user-attachments/assets/c8e7c587-e74a-45da-8444-0bbb41437727" />
 
 
 ## V3 전체 흐름
-<img width="5158" height="800" alt="Meety 유저 플로우 차트-v3 전체 흐름 drawio" src="https://github.com/user-attachments/assets/16ff564b-ac9e-48f1-b78e-79b5453c4e80" />
+<img width="5158" height="700" alt="Meety 유저 플로우 차트-v3 전체 흐름 drawio" src="https://github.com/user-attachments/assets/16ff564b-ac9e-48f1-b78e-79b5453c4e80" />
 
