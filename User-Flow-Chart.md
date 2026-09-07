@@ -15,7 +15,7 @@
 | User Flow | 사용자 행동 및 화면 이동 방향 |
 
 ## V1 전체 흐름
-<img width="5159" height="650" alt="Meety 유저 플로우 차트-v1 전체 흐름 drawio" src="https://github.com/user-attachments/assets/b8611ce0-21b7-4e6d-a51b-69d456a9f341" />
+<img width="5159" height="600" alt="Meety 유저 플로우 차트-v1 전체 흐름 drawio" src="https://github.com/user-attachments/assets/b8611ce0-21b7-4e6d-a51b-69d456a9f341" />
 
 ## V2 전체 흐름
 <img width="5159" height="720" alt="Meety 유저 플로우 차트-V2 전체 흐름  drawio" src="https://github.com/user-attachments/assets/c8e7c587-e74a-45da-8444-0bbb41437727" />
