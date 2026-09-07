@@ -15,12 +15,10 @@
 | User Flow | 사용자 행동 및 화면 이동 방향 |
 
 ## V1 전체 흐름
-<img width="5159" height="600" alt="Meety 유저 플로우 차트-v1 전체 흐름 drawio" src="https://github.com/user-attachments/assets/b8611ce0-21b7-4e6d-a51b-69d456a9f341" />
+<img width="1200" height="561" alt="Meety 유저 플로우 차트-v1 전체 흐름 drawio" src="https://github.com/user-attachments/assets/ab8e9db3-1e06-40c4-86c7-2aeaeeb1a6a7" />
 
 ## V2 전체 흐름
-<img width="5159" height="650" alt="Meety 유저 플로우 차트-V2 전체 흐름  drawio" src="https://github.com/user-attachments/assets/c8e7c587-e74a-45da-8444-0bbb41437727" />
-
+<img width="1200" height="714" alt="Meety 유저 플로우 차트-V2 전체 흐름 drawio" src="https://github.com/user-attachments/assets/feb5c205-a4f6-40eb-a620-56c04864ea9a" />
 
 ## V3 전체 흐름
-<img width="5158" height="700" alt="Meety 유저 플로우 차트-v3 전체 흐름 drawio" src="https://github.com/user-attachments/assets/16ff564b-ac9e-48f1-b78e-79b5453c4e80" />
-
+<img width="1200" height="749" alt="Meety 유저 플로우 차트-v3 전체 흐름 drawio" src="https://github.com/user-attachments/assets/3f6a80ed-95db-4523-866f-2d3873582f61" />
