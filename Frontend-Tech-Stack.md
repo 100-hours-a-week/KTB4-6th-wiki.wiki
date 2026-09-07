@@ -1,3 +1,17 @@
+<h2>최종 기술 스택</h2>
+
+| 구분 | 기술 | 버전
+| -- | -- | --
+| 언어 | TypeScript | 5.9
+| 프레임워크 | React + Next.js | Next.js 16.3
+| 라우팅 | App Router | -
+| 전역 상태관리 | Zustand | -
+| 서버 상태관리 | TanStack Query | -
+| 빌드 도구 | Turbopack | Next.js 16 기본값
+| 녹음 | - | -
+| UI 라이브러리 | - | -
+| 패키지 관리 도구 | - | -
+
 
 
 ## 서비스 요구사항 요약
