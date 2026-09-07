@@ -1,5 +1,5 @@
 # 유저 플로우 차트
-[Meety 유저 플로우 차트](https://github.com/user-attachments/files/31895718/Meety.drawio.html)
+[Meety 유저 플로우 차트.html](https://github.com/user-attachments/files/31895718/Meety.drawio.html)
 
 
 ## 범례
