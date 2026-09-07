@@ -39,4 +39,5 @@
 - [[2단계|2단계. CI(지속적 통합) 파이프라인 설계]]
 
 ### AI
-- [[모델 API 설계|AI-API-Design]]
+- [[1. 모델 API 설계|AI-API-Design]]
+- [[2. 모델 추론 성능 최적화|Model Inference Optimization]]
