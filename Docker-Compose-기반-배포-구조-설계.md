@@ -67,7 +67,7 @@ x-logging: &default-logging
 
 services:
   nginx:
-    image: nginx:1.31.5-alpine
+    image: nginx:1.29.1-alpine
     restart: unless-stopped
     ports:
       - "80:80"
