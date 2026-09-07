@@ -1,5 +1,6 @@
 # 유저 플로우 차트
-[유저 플로우 차트 링크](https://buly.kr/1GMMIBK)
+[Meety 유저 플로우 차트](https://github.com/user-attachments/files/31895718/Meety.drawio.html)
+
 
 ## 범례
 <img width="1460" height="102" alt="Meety 유저 플로우 차트-범례 drawio (1)" src="https://github.com/user-attachments/assets/488aae6a-1df4-4a3a-b0a9-db0d368c6b83" />
