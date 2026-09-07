@@ -1,5 +1,5 @@
 # 유저 플로우 차트
-[유저 플로우 차트 링크](https://app.diagrams.net/#G1e-__Jzce-khOmabvOkqgmfS7_x5leP3x#%7B%22pageId%22%3A%223iJc99JGPKVrUBrzmdRa%22%7D)
+[유저 플로우 차트 링크](https://drive.google.com/file/d/1e-__Jzce-khOmabvOkqgmfS7_x5leP3x/view?usp=sharing)
 ## 범례
 <img width="1460" height="102" alt="Meety 유저 플로우 차트-범례 drawio (1)" src="https://github.com/user-attachments/assets/488aae6a-1df4-4a3a-b0a9-db0d368c6b83" />
 
