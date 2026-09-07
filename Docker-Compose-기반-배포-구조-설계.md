@@ -2,7 +2,13 @@
 
 Meety V1은 **EC2 2대**(EC2-small, EC2-micro)에서 각각 별도의 Docker Compose로 컨테이너를 실행한다. EC2-small은 Nginx·FE·BE·AI를, EC2-micro는 DB·Redis를 담당한다.
 
-Meety는 인프라 담당 1인·3주 배포 주기라는 제약 때문에 처음에는 인스턴스를 나누지 않고 단일 EC2 안에서 Docker 내부 네트워크로만 컨테이너 간 통신을 처리하기로 했다. 이후 사이징 실측 결과 6개 컨테이너를 한 인스턴스에 모두 올리기 어려운 것으로 확인되어, 상태 저장 컴포넌트(DB·Redis)를 EC2-micro로 분리했다(사이징 근거는 [CSP 및 서버 구성 요소](https://github.com/100-hours-a-week/KTB4-6th-wiki/wiki/CSP-%EB%B0%8F-%EC%84%9C%EB%B2%84-%EA%B5%AC%EC%84%B1-%EC%9A%94%EC%86%8C) 참고). Nginx↔FE, Nginx↔BE, BE↔AI는 여전히 같은 호스트(EC2-small) 안의 Docker 내부 네트워크로 처리하지만, BE↔DB·BE↔Redis는 이제 EC2 간 실제 네트워크 구간을 거치며 AWS 보안 그룹으로 접근을 제한한다.
+Meety는 운영 복잡도를 낮추고 빠른 배포 속도를 위해 인스턴스를 나누지 않고 단일 EC2(최소로 잡아놓고 시작) 안에서 Docker 내부 네트워크로만 컨테이너 간 통신을 하기로 설계했었다. 하지만, 사이징 실측 결과 6개 컨테이너를 한 인스턴스에 모두 올리기 어려운 것을 확인해 상태 저장 컴포넌트를 EC2-micro로 분리했다.
+
+> 근거
+> - [CSP 및 서버 구성 요소](https://github.com/100-hours-a-week/KTB4-6th-wiki/wiki/CSP-%EB%B0%8F-%EC%84%9C%EB%B2%84-%EA%B5%AC%EC%84%B1-%EC%9A%94%EC%86%8C)
+
+
+Nginx, FE, BE, AI는 같은 호스트 안의 Docker 내부 네트워크로 처리하고, BE ↔ DB/Redis는 EC2간 실제 네트워크 구간을 거치며 AWS 보안 그룹으로 접근을 제한한다.
 
 ```mermaid
 flowchart LR
@@ -294,7 +300,7 @@ DB·Redis는 이제 호스트 포트로 게시되지만, 보안 그룹이 EC2-sm
 
 ---
 
-8. Restart, Healthcheck 및 Image 정책
+## 8. Restart, Healthcheck 및 Image 정책
 
 모든 컨테이너에 `restart: unless-stopped`를 적용해 EC2 재부팅 시 자동 기동되게 한다. DB·Redis에는 자체 healthcheck를 두되, EC2 분리로 인해 Compose의 depends_on 기반 기동 순서 보장은 EC2-small·EC2-micro 사이에서는 적용되지 않는다(연결 재시도는 BE 구현 범위). 
 
