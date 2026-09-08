@@ -410,7 +410,8 @@
 <p><strong>선택 결과</strong>: Axios (1.15.2)</p>
 <p><strong>선정 이유</strong></p>
 <ul>
-<li>모든 요청에 Authorization 헤더를 공통으로 붙여야 하는 상황이라, 인터셉터를 기본으로 제공하는 axios를 선택했다</li>
+<li>응답 데이터가 자동으로 파싱되고, HTTP 에러 상태코드를 자동으로 reject 처리해줘서 매 요청마다 response.json() 호출이나 상태코드 체크를 직접 반복하지 않아도 된다</li>
+<li>timeout 설정이 내장되어 있어 별도로 AbortController를 구성하지 않아도 된다</li>
 </ul>
 <p><strong>fetch vs axios 비교</strong></p>
 
@@ -424,6 +425,5 @@
 
 <p><strong>고려한 대안과 트레이드오프</strong></p>
 <ul>
-<li>fetch: 브라우저 내장이라 별도 설치가 필요 없지만, 인터셉터가 없어 모든 요청에 공통으로 인증 헤더를 붙이려면 직접 감싼 함수를 만들어야 해서 제외했다</li>
+<li>fetch: 브라우저 내장이라 별도 설치가 필요 없지만, 응답 파싱과 에러 처리, 타임아웃을 직접 구현하거나 공통 wrapper 함수를 만들어야 하는 부담이 있어 제외했다</li>
 </ul>
-<!-- notionvc: 752d3292-6f2d-4717-9a9d-f515279fa7a2 -->
