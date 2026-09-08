@@ -42,4 +42,4 @@
 ### AI
 - [[1. 모델 API 설계|AI-API-Design]]
 - [[2. 모델 추론 성능 최적화|Model Inference Optimization]]
-- [[3. 서비스 아키텍처 모듈화|Service Architecure Modularization]]
+- [[3. 서비스 아키텍처 모듈화|Service Architecture Modularization]]
