@@ -21,38 +21,54 @@
 ## 개발 일정
 | 기간 | 주요 작업 |
 |------|-------------|
-| MM/DD ~ | 작업 내용 |
+| 09/14 ~ 09/19 | 작업 내용 |
 
 <br />
 
 ## 컨벤션 룰
+
 ### 코드 컨벤션 (Prettier & ESLint)
+
 **네이밍 규칙**
-| 항목 | 케이스 규칙 |
-|-----|----------|
-| 폴더명, 파일명, 변수 및 함수명, 서버 응답 데이터 | camelCase |
-| 컴포넌트명 | PascalCase |
+
+| 항목                     | 케이스 규칙                                              |
+| ------------------------ | -------------------------------------------------------- |
+| 컴포넌트                 | `PascalCase`                                             |
+| 훅                       | `use` + `camelCase`                                      |
+| 변수, 함수               | `camelCase`                                              |
+| 상수                     | 전역/설정값은 `UPPER_SNAKE_CASE`, 그 외는 `camelCase`    |
+| boolean                  | `is` / `has` / `can` / `should` 접두사 사용             |
+| 내부 이벤트 핸들러       | `handleX`                                                |
+| Props 이벤트 콜백        | `onX`                                                    |
+| 배열                     | 복수형                                                   |
+| 컴포넌트 파일            | `PascalCase`                                             |
+| 슬라이스 및 세그먼트 폴더 | `kebab-case`                                             |
 
 **Prettier**
-| 옵션 | 값 | 설명 |
-|-----|---|-----|
-| trailingComma |  |  |
-| tabWidth |  |  |
-| semi |  |  |
-| singleQuote |	 |  |
-| bracketSpacing |  |  |
-| jsxBracketSameLine |  |  |
-| printWidth |  |  |
+
+| 옵션              | 값       | 설명                                      |
+| ----------------- | -------- | ----------------------------------------- |
+| `trailingComma`   |          |                                           |
+| `tabWidth`        | `2`      | 들여쓰기에 공백 2칸 사용                  |
+| `semi`            | `true`   | 문장 마지막에 세미콜론 사용               |
+| `singleQuote`     | `true`   | 문자열에 작은따옴표 사용                  |
+| `bracketSpacing`  | `true`   | 객체 중괄호 내부에 공백 사용              |
+| `bracketSameLine` |          |                                           |
+| `arrowParens`     | `always` | 매개변수가 하나여도 괄호 사용             |
+| `printWidth`      | `100`    | 한 줄의 권장 최대 길이를 100자로 설정     |
 
 **ESLint**
-| 항목 | 설정 내용 |
-|-----|--------|
-| 기본 설정 |  |
-| TypeScript 설정 |  |
-| 글로벌 환경 |  |
-| 무시 폴더 |  |
-| 플러그인 |  |
-| 커스텀 룰 |  |
+
+| 항목              | 설정 내용                                                                 |
+| ----------------- | ------------------------------------------------------------------------- |
+| 기본 설정         | `eslint-config-next/core-web-vitals`                                      |
+| TypeScript 설정   | `eslint-config-next/typescript`, `strict` 모드                            |
+| 글로벌 환경       |                                                                           |
+| 무시 경로         | `.next/**`, `out/**`, `build/**`, `next-env.d.ts`                         |
+| 플러그인          | `eslint-plugin-import`, `eslint-plugin-boundaries`                        |
+| 커스텀 룰         | `@typescript-eslint/no-explicit-any`: `warn`                              |
+| import 정렬       | `import/order` 규칙으로 자동 정렬                                         |
+| FSD 의존성 검사   | `eslint-plugin-boundaries`로 레이어 간 import 규칙 검사                   |
 
 ### 깃 브랜치 전략
 
