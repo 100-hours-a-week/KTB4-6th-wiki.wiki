@@ -47,4 +47,4 @@
 - [[4. 멀티스텝 AI/파이프라인 구현 검토|Multistep AI Pipeline]]
 - [[5. 데이터/컨텍스트 보강 설계|Data Context Augmentation]]
 - [[6. 표준화된 도구 통합 및 외부 API 활용 설계|Tool API Integration]]
-- [[7. 서비스 인프라 확장성과 모니터링 설계Infrastructure monitoring]]
+- [[7. 서비스 인프라 확장성과 모니터링 설계|Infrastructure monitoring]]
