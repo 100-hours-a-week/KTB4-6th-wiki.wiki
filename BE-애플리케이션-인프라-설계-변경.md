@@ -11,7 +11,7 @@
 | 5 | 보안 |
 | 6 | 성능 |
 
-설계 대상은 우선순위에 의해 BE 애플리케이션, DB, Socket 서버 세 컴포넌트로 한정한다.
+설계 대상은 [우선순위](https://github.com/100-hours-a-week/KTB4-6th-wiki/wiki/%ED%95%9C%EA%B3%84-%EC%A7%80%EC%A0%90-%EC%9A%B0%EC%84%A0%EC%88%9C%EC%9C%84-%EC%84%A4%EC%A0%95)에 의해 BE 애플리케이션, DB, Socket 서버 세 컴포넌트로 한정한다.
 
 ## 1. BE 애플리케이션(REST) 서버 확장
 
