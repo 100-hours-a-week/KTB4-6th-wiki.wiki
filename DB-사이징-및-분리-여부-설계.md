@@ -8,7 +8,62 @@
 - 인프라 담당자는 1명뿐이라, 운영 복잡도가 낮은 구성을 우선한다.
 - 아래 값들은 현재 확보한 벤치마크와 문헌 근거로 설계 단계에서 우선 결정한 값이다. 프로덕션 배포 후 실측 모니터링 결과로 값을 바꿔야 하는 조건을 항목별로 남긴다.
 
-## 1. DB 인스턴스 사이즈
+## 1. 결정 사항
+
+``````mermaid
+flowchart TB
+    ALB["ALB"]
+
+    subgraph VPC["VPC · us-east-2(오하이오)"]
+        subgraph AZA["AZ-a"]
+            APPA["ECS Task"]
+            PRIMARY[("EC2 t4g.small
+MySQL Primary
+쓰기 전담")]
+        end
+        subgraph AZB["AZ-b"]
+            APPB["ECS Task"]
+            REPLICA[("EC2 t4g.small
+MySQL Read Replica
+읽기 분산")]
+        end
+    end
+
+    ALB --> APPA
+    ALB --> APPB
+    APPA -->|쓰기| PRIMARY
+    APPB -->|쓰기| PRIMARY
+    APPA -->|읽기| REPLICA
+    APPB -->|읽기| REPLICA
+    PRIMARY -.->|비동기 복제 binlog| REPLICA
+    REPLICA -.->|Primary 장애 시 수동 승격| PRIMARY
+``````
+
+- 인스턴스: t4g.small(부족하면 medium) 2대 — Primary 1대, Read Replica 1대
+- 배포 방식: RDS가 아니라 EC2에 직접 MySQL을 설치해서 자체 구축
+- AZ 배치: 두 인스턴스를 서로 다른 AZ에 배치(같은 AZ에 두면 SPOF 제거라는 애초 목적이 무의미해지므로)
+- 복제 방향: Primary가 쓰기 전담, Replica가 읽기 분산 담당(회의 조회, 대시보드 burst 등)
+- 페일오버: 자동화 없음 — Primary 장애 시 인프라 담당자가 Replica를 수동으로 Primary로 승격
+
+> 결정하게 된 이유는 아래 판단 흐름대로 설명한다.
+
+```mermaid
+flowchart TD
+    A[처리량: 단일 인스턴스로 최악 피크 RPS 처리 가능한가? - 1절 벤치마크] -->|가능| B[t4g.small~medium으로 스케일업]
+    B --> C[가용성: SPOF가 남아있는가?]
+    C -->|남음 - 사이즈와 무관하게 해결 안 됨| D[분리 방식 선택]
+    D -->|Partitioning: 서버 1대 유지, SPOF 미해결| E1[제외]
+    D -->|Sharding: 대용량/쓰기병목 조건 미해당| E2[제외]
+    D -->|Replication: SPOF 제거 + 읽기 확장| F[Replication 채택]
+    F --> G[Read:Write 비율 확인]
+    G -->|21:1, Read-heavy| H[Master + Read Replica 채택]
+    G -->|Write-heavy였다면| I[Multi-Master 검토 - 해당 없음]
+    H --> J[배포 방식: EC2 자체 구축 vs RDS]
+    J -->|비용 3.4~5배, 인프라 1인 + 기존 EC2 운영 경험| K[EC2 자체 구축 채택]
+    J -->|예산 여유 확보 또는 SLA상 자동 페일오버 필수| L[RDS Multi-AZ 재검토]
+```
+
+## 2. DB 인스턴스 사이즈
 
 t3.micro(현재 V1 스펙)에서 t4g.small ~ medium급(2 vCPU / 2 ~ 4GB)으로 스케일업한다.
 
@@ -48,7 +103,7 @@ t3.micro(현재 V1 스펙)에서 t4g.small ~ medium급(2 vCPU / 2 ~ 4GB)으로 �
 
 **부하 실측 후 변경 필요** — 배포 후 CloudWatch로 CPUUtilization, CPUCreditBalance, 실제 RPS를 모니터링한다. CPU 크레딧이 반복적으로 소진되거나 응답 지연이 발생하면 non-burstable(m/r 계열) 인스턴스로 전환한다.
 
-## 2. DB 분리 여부 및 방식
+## 3. DB 분리 여부 및 방식
 
 스케일업을 하면 처리량 문제는 해결되지만, SPOF 문제는 남아있어 가용성에 직접적인 영향을 주고 안정성이 낮아진다.
 
@@ -77,7 +132,7 @@ DB를 분리하는 방법은 크게 셋으로 나뉘는데, 목적 자체가 다
 >
 > Replication만 복제 지연과 저장 공간 중복이라는 비교적 가벼운 대가로 SPOF 제거와 읽기 확장을 동시에 얻는다. 구체적인 복제 구성은 3절에서 다룬다.
 
-## 3. 복제 구성 — Master + Read Replica
+## 4. 복제 구성 — Master + Read Replica
 
 **Master(Primary) 1대 + Read Replica 1대 구성**으로 채택한다.
 
@@ -114,7 +169,7 @@ DB를 분리하는 방법은 크게 셋으로 나뉘는데, 목적 자체가 다
 
 **부하 실측 후 변경 필요** — 배포 후 복제 지연 수치와 Replica의 실제 read 처리 비중을 모니터링한다. 지연이 서비스에 체감될 정도로 크면 즉시 일관성이 필요한 경로(회의 생성 직후 조회 등)만 Primary로 강제 라우팅하는 예외 처리를 추가한다. Replica 하나로 대시보드 burst를 감당하지 못하면 Replica를 추가한다.
 
-## 4. 배포 방식 — 자체 구축(EC2) vs 관리형(RDS)
+## 5. 배포 방식 — 자체 구축(EC2) vs 관리형(RDS)
  
 **EC2 자체 구축**을 채택한다.
  
@@ -155,24 +210,6 @@ DB를 분리하는 방법은 크게 셋으로 나뉘는데, 목적 자체가 다
 - 실제 MAU·RPS가 0절에서 가정한 목표치(MAU 25만, 최악 피크 88.8 RPS)에 근접했을 때
 - Primary 장애 대응까지의 수동 복구 시간이 서비스 SLA에 영향을 줄 정도로 반복될 때
 - 예산 여유가 확보되어 월 100달러 이상의 관리형 비용이 운영 부담 감소 대비 합리적이라고 판단될 때.
-
-## 5. 판단 흐름
-
-```mermaid
-flowchart TD
-    A[처리량: 단일 인스턴스로 최악 피크 RPS 처리 가능한가? - 1절 벤치마크] -->|가능| B[t4g.small~medium으로 스케일업]
-    B --> C[가용성: SPOF가 남아있는가?]
-    C -->|남음 - 사이즈와 무관하게 해결 안 됨| D[분리 방식 선택]
-    D -->|Partitioning: 서버 1대 유지, SPOF 미해결| E1[제외]
-    D -->|Sharding: 대용량/쓰기병목 조건 미해당| E2[제외]
-    D -->|Replication: SPOF 제거 + 읽기 확장| F[Replication 채택]
-    F --> G[Read:Write 비율 확인]
-    G -->|21:1, Read-heavy| H[Master + Read Replica 채택]
-    G -->|Write-heavy였다면| I[Multi-Master 검토 - 해당 없음]
-    H --> J[배포 방식: EC2 자체 구축 vs RDS]
-    J -->|비용 3.4~5배, 인프라 1인 + 기존 EC2 운영 경험| K[EC2 자체 구축 채택]
-    J -->|예산 여유 확보 또는 SLA상 자동 페일오버 필수| L[RDS Multi-AZ 재검토]
-```
 
 ## 6. 결론과 변경 조건
  
