@@ -2,6 +2,11 @@
 
 ### 프로젝트 기간: 2026.8.24 ~ 2026.11.16 <br>
 ### [서비스 바로가기](your-link)
+## 레포모음
+- [FE 레포](https://github.com/100-hours-a-week/KTB4-6th-FE)
+- [BE 레포](https://github.com/100-hours-a-week/KTB4-6th-BE)
+- [AI 레포](https://github.com/100-hours-a-week/KTB4-6th-AI)
+- [Cloud 레포](https://github.com/100-hours-a-week/KTB4-6th-Cloud) 
 
 
 <br>
