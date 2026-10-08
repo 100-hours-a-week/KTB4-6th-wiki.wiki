@@ -100,14 +100,17 @@ def rep_label(stage: dict) -> str:
 
 
 def build_sidebar_block(stages: list[dict]) -> list[str]:
+    # 상세 문서 접기는 대표 문서 항목 아래에 두 칸 들여써서 같은 목록 항목 안에 넣는다.
+    # <summary> 뒤와 </details> 앞의 빈 줄은 지우면 안 된다. 빈 줄이 없으면 그 사이의
+    # "- [[...]]"가 HTML 블록의 일부로 처리되어 목록과 링크로 렌더링되지 않는다.
+    indent = "  "
     lines = [""]
     for s in stages:
         lines.append(f"- {link(rep_label(s), s['rep'])}")
         if s["details"]:
-            lines += ["", "<details>", f"<summary>{s['num']}단계 상세 문서</summary>", ""]
-            lines += [f"- {link(display_name(d), d)}" for d in s["details"]]
-            lines += ["", "</details>", ""]
-    if lines[-1] != "":
+            lines += [f"{indent}<details>", f"{indent}<summary>{s['num']}단계 상세 문서</summary>", ""]
+            lines += [f"{indent}- {link(display_name(d), d)}" for d in s["details"]]
+            lines += ["", f"{indent}</details>"]
         lines.append("")
     return lines
 
