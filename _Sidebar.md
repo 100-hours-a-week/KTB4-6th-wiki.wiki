@@ -71,6 +71,7 @@
 
   - [[1. 서비스 및 조직 성장 규모 가정|1.-서비스-및-조직-성장-규모-가정]]
   - [[2. Kubernetes 도입 여부|2.-Kubernetes-도입-여부]]
+  - [[3. Kubernetes 아키텍처 설계|3.-Kubernetes-아키텍처-설계]]
 
   </details>
 
