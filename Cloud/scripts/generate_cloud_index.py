@@ -5,7 +5,8 @@ generate_cloud_index.py
 팀 Wiki 로컬 클론의 Cloud/{N}단계/ 문서를 스캔해서 다음 두 곳의 Cloud 목록을 생성한다.
 
 - _Sidebar.md: "### CLOUD" 제목 다음 줄부터 다음 "##"/"###" 제목 전까지만 다시 쓴다.
-  단계별 대표 문서를 나열하고, 상세 문서는 단계마다 <details>로 접어서 표시한다.
+  Cloud-Wiki 링크를 맨 위에 두고 단계별 대표 문서를 나열하며,
+  상세 문서는 단계마다 <details>로 접어서 표시한다.
 - Cloud/Cloud-Wiki.md: <!-- AUTO:START --> ~ <!-- AUTO:END --> 구간만 다시 쓴다.
   단계별 대표 문서와 상세 문서를 모두 펼쳐서 표시한다.
 
@@ -104,7 +105,8 @@ def build_sidebar_block(stages: list[dict]) -> list[str]:
     # <summary> 뒤와 </details> 앞의 빈 줄은 지우면 안 된다. 빈 줄이 없으면 그 사이의
     # "- [[...]]"가 HTML 블록의 일부로 처리되어 목록과 링크로 렌더링되지 않는다.
     indent = "  "
-    lines = [""]
+    # 클라우드 전체 목차로 이동하는 링크를 단계별 문서보다 먼저 표시한다.
+    lines = ["", f"- {link('Cloud Wiki', 'Cloud-Wiki')}", ""]
     for s in stages:
         lines.append(f"- {link(rep_label(s), s['rep'])}")
         if s["details"]:
